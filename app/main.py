@@ -35,7 +35,7 @@ def get_task(task_id: str):
 @app.put("/tasks/{task_id}", response_model=Task)
 def update_task(task_id: str, task_in: TaskIn):
     if task_id not in tasks:
-        raise HTTPException(status_code=404, detail="Task not found")
+        raise HTTPException(status_code=404, detail="Task not all found")
     task = Task(id=task_id, **task_in.dict())
     tasks[task_id] = task
     return task
